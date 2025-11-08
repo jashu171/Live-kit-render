@@ -1,0 +1,68 @@
+services:
+  - type: worker
+    name: livekit-agent-uscentral
+    env: docker
+    region: oregon  # ⚠️ Render calls Iowa region "oregon" (check their docs)
+    plan: starter
+    dockerfilePath: ./Dockerfile
+    
+    envVars:
+      # LiveKit
+      - key: LIVEKIT_API_KEY
+        sync: false
+      - key: LIVEKIT_API_SECRET
+        sync: false
+      - key: LIVEKIT_URL
+        sync: false
+      
+      # Google Cloud - US-CENTRAL1
+      - key: GOOGLE_CLOUD_PROJECT
+        value: learned-digit-477210-a3
+      - key: GOOGLE_CLOUD_REGION
+        value: us-central1
+      - key: GOOGLE_APPLICATION_CREDENTIALS_B64
+        sync: false
+      
+      # Gemini - US-CENTRAL1
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: GEMINI_TTS_MODEL
+        value: gemini-2.5-flash-preview-tts
+      - key: GEMINI_TTS_REGION
+        value: us-central1
+      - key: GEMINI_TTS_VOICE
+        value: Aoede
+      
+      # STT
+      - key: STT_PROVIDER
+        value: whisper
+      - key: GROQ_API_KEY
+        sync: false
+      
+      # Optional
+      - key: N8N_WEBHOOK_URL
+        sync: false
+```
+
+2. **Or Deploy via Dashboard**:
+   - New → Background Worker
+   - Region: **Oregon** (actually Iowa/US-Central)
+   - Add all environment variables above
+
+---
+
+## 🎤 Step 5: Configure LiveKit Cloud for US Region
+
+### In LiveKit Cloud Dashboard:
+
+1. Go to https://cloud.livekit.io/projects
+2. Create/Select project
+3. **Settings** → **Regions**
+4. Enable: **US-WEST** or **US-EAST** (closest to us-central1)
+5. **Disable all other regions** for consistent routing
+
+### Update LIVEKIT_URL:
+
+Your URL should route to US:
+```
+wss://your-project-us.livekit.cloud
